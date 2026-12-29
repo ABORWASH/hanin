@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رسالة حنوشتي ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;background:#170d2b;color:#fff;font-family:Tajawal,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px;overflow-x:hidden;text-align:center}
+main{position:relative;width:100%;max-width:620px}
+[hidden]{display:none!important}
+h1{font-family:"Aref Ruqaa",serif;color:#ff5caa;font-size:clamp(2rem,9vw,3rem);margin-bottom:16px}
+p.sub{margin:10px 0;font-size:1.15rem}
+input{display:block;width:min(100%,300px);margin:18px auto;padding:13px;font-size:18px;text-align:center;border:0;border-radius:12px;background:#fff5fb;color:#87345f}
+button{font:700 1.05rem Tajawal,Arial,sans-serif;color:#fff;border:0;border-radius:12px;padding:12px 26px;cursor:pointer;background:#ff5caa}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#error{color:#ff85c1;min-height:1.6em;margin-top:12px;font-weight:700}
+.card{background:#fff5fb;color:#87345f;border:4px solid #ffd166;outline:2px solid #ff5caa;outline-offset:-12px;border-radius:22px;padding:32px 24px 24px;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;box-shadow:9px 9px 0 #090515}
+#text{white-space:pre-line;font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.9;font-weight:700;margin:auto 0}
+.small{color:#a855f7;font-weight:700}
+nav{display:flex;gap:14px;justify-content:center;margin-top:24px}
+#prev{background:#a855f7}
+.heart{position:fixed;top:-40px;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media (prefers-reduced-motion:reduce){.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+<form id="login">
+<h1>❤️ أهلاً يا حنوشتي ❤️</h1>
+<p class="sub">سنة جديدة ومفاجأة صغيرة مستنياكي 🥹</p>
+<p class="sub" style="color:#ffd166">اكتبي الباسورد يا حنوشتي ❤️</p>
+<input id="pass" type="password" aria-label="الباسورد" dir="ltr" autocapitalize="off" autocomplete="off">
+<button>افتحي المفاجأة ❤️</button>
+<p id="error" role="alert"></p>
+</form>
+<section id="letter" hidden>
+<div class="card"><div class="small">♥ ♥ ♥</div><div id="text" aria-live="polite"></div><div class="small" id="num"></div></div>
+<nav><button type="button" id="prev">السابق</button><button type="button" id="next">التالي</button></nav>
+</section>
+</main>
+<script>
+const pages=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("WyLinaTvuI8g2K3ZhtmI2LTYqtmKIOKdpO+4j1xuXG7Zg9mEINiz2YbYqSDZiNin2YbYqtmKINit2KjZitio2KrZiiDZiNij2KzZhdmEINit2KfYrNipINmB2Yog2KPZitin2YXZii5cbtmI2KzZiNiv2YMg2KzZhtio2Yog2YXYtCDYrdin2KzYqSDYudin2K/Zitip2Iwg2K/ZhyDYsdiy2YIg2KjYrdmF2K8g2LHYqNmG2Kcg2LnZhNmK2Ycg2YPZhCDZitmI2YUuXG5cbtio2YjYudiv2YMg2KXZhtmKINij2YHYttmEINij2K3Yp9mI2YQg2KPYrtmE2YrZg9mKINmF2KjYs9mI2LfYqdiMXG7ZiNij2YPZiNmGINiz2KjYqCDZgdmKINi22K3Zg9iq2YMg2YXYtCDZgdmKINiv2YXYudiq2YMuXG7ZiNij2YHYttmEINij2K7Yqtin2LHZgyDZg9mEINmK2YjZhSDZhdmGINis2K/ZitivIOKdpO+4jyIsICLwn5KVINmK2Kcg2K3ZhtmK2YYg2YLZhNio2Yog8J+SlVxuXG7ZitinINit2YbZitmG2Iwg2KfZhtiq2Yog2YXYtCDZhdis2LHYryDYrdivINio2K3YqNmH2Ixcbtin2YbYqtmKINix2KfYrdiq2Yog2YjYs9i3INiv2YjYtNipINin2YTYr9mG2YrYp9iMXG7ZiNin2YTYtNiu2LUg2KfZhNmE2Yog2YjYrNmI2K/ZhyDYqNmK2YfZiNmGINi52YTZitinINit2KfYrNin2Kog2YPYqtmK2LEuXG5cbtio2YjYudiv2YMg2KPYs9mF2LnZgyDZhNmF2Kcg2KrYrdio2Yog2KrYqtmD2YTZhdmK2IxcbtmI2KPZgdmH2YUg2LPZg9mI2KrZgyDZhNmF2Kcg2KfZhNmD2YTYp9mFINmF2YrZg9mI2YbYtCDYs9mH2YTYjFxu2YjZhdiz2YrYqNmD2YrYtCDYqtit2LPZiiDYpdmG2YMg2YTZiNit2K/Zgy4iLCAi8J+luSDZitinINit2YbZiNi02KrZiiDwn6W5XG5cbti52KfYsdmB2Kkg2KPZhtinINmG2YHYs9mKINmB2Yog2KXZitmH2J9cbtmG2YHYs9mKINmG2YHYttmEINmG2YPYqNixINiz2YjYp9iMINmI2YbYtNmI2YEg2KPYrdmE2KfZhdmG2Kcg2KjYqtiq2K3ZgtmC2IxcbtmI2YbZgdi22YQg2YbYttit2YMg2LnZhNmJINit2KfYrNin2Kog2YXYrdiv2LQg2LrZitix2YbYpyDZitmB2YfZhdmH2KcuXG5cbtmI2YTZiCDZgtin2KjZhNiq2YbYpyDYo9mK2KfZhSDYtdi52KjYqdiMXG7ZhtmI2LnYryDYqNi52LYg2KXZhtmG2Kcg2YbYqtmD2YTZhSDZiNmG2YHZh9mFINio2LnYttiMXG7Zhdi0INmG2YfYsdioINmF2YYg2KjYudi2LiDinaTvuI8iLCAi8J+SlyDZitinINio2LfYqtmKIPCfkpdcblxu2YrYpyDYqNi32KrZiiDZitinINij2KzZhdmEINmI2KPYrdmGINmC2YTYqNiMXG7ZhtmB2LPZiiDYo9i02YjZgSDYttit2YPYqtmDINmF2YbZiNix2Kkg2YjYtNmDINiv2KfZitmF2YvYp9iMXG7ZiNmG2YHYs9mKINmD2YQg2YrZiNmFINij2YLZiNmE2YMg2YLYryDYpdmK2Ycg2KfZhtiq2Yog2LrYp9mE2YrYqSDYudmG2K/Zii5cblxu2YjZhNmIINiy2LnZhNiq2YrYjCDZh9it2KfZiNmEINij2LHYp9i22YrZg9mK2IxcbtmI2YTZiCDYqti52KjYqtmK2Iwg2YfZg9mI2YYg2KzZhtio2YMg2LnZhNmJINmC2K8g2YXYpyDYo9mC2K/YsdiMXG7ZiNmE2Ygg2YHYsdit2KrZitiMINmH2YHYsdit2YTZgyDZhdmGINmC2YTYqNmKLiIsICLwn4y3INmI2LnYryDZhNmK2YPZiiDwn4y3XG5cbtio2YjYudiv2YMg2KXZhtmKINij2K3Yqtix2YUg2YLZhNio2YMg2YjZhdi02KfYudix2YPYjFxu2YjYo9mD2YjZhiDYtdix2YrYrSDZhdi52KfZg9mKINmF2YfZhdinINmD2KfZhiDYp9mE2YPZhNin2YUg2LXYudio2IxcbtmI2KPYrdin2YHYuCDYudmE2Ykg2KfZhNir2YLYqSDYp9mE2YTZiiDYqNmK2YbYpy5cblxu2YXYtCDZh9mC2YjZhNmDINil2YbZiiDYudmF2LHZiiDZhdinINmH2LrZhNi32Ixcbtio2LMg2KPZiNi52K/ZgyDYpdmG2Yog2YTZhdinINij2LrZhNi3INij2LnYqtiw2LEg2YjYo9i12YTYrdiMXG7ZiNij2KrYudmE2YUg2LnYtNin2YYg2YXYqtiq2YPYsdix2LQg2YbZgdizINin2YTYutmE2LfYqS4iLCAi4p2k77iPINit2YbZitmG2Yog2YjYrdio2YrYqNiq2Yog4p2k77iPXG5cbtin2YbYqtmKINiq2LPYqtin2YfZhNmKINit2Kgg2YXZgdmK2YfZiNi0INiu2YjZgdiMXG7ZiNin2YfYqtmF2KfZhSDZhdmB2YrZh9mI2LQg2LfZhNio2IxcbtmI2YPZhNin2YUg2K3ZhNmIINmK2YPZiNmGINmI2LHYp9mHINij2YHYudin2YQuXG5cbtmF2LQg2LnYp9mK2LLZgyDYqti02YPZiiDZgdmKINmC2YrZhdiq2YMg2KPYqNiv2YvYp9iMXG7ZiNmE2Kcg2KrYrdiz2Yog2KXZhtmDINmF2K3Yqtin2KzYqSDYqtiq2LrZitix2Yog2LnYtNin2YYg2KrYqtit2KjZii5cbtij2YbYpyDYqNit2Kgg2KrZgdin2LXZitmE2YMg2YjYsdmI2K3ZgyDYstmKINmF2Kcg2YfZii4iLCAi8J+SniDZitinINit2YbZiNi02KrZiiDwn5KeXG5cbtmG2YHYs9mKINmG2LnZhdmEINiw2YPYsdmK2KfYqiDZg9iq2YrYsdiMXG7Zhtiu2LHYrCDZiNmG2LbYrdmDINmI2YbYqti12YjYsdiMXG7ZiNmG2K3Zg9mKINmE2KjYudi2INi52YYg2YrZiNmF2YbYpyDYrdiq2Ykg2YTZiCDZg9in2YYg2LnYp9iv2YouXG5cbtmI2YbZgdi22YQg2YbZhNin2YLZiiDZgdmKINio2LnYtiDYp9mE2KPZhdin2YbYjFxu2YjZhtmD2YjZhiDZhNio2LnYtiDYs9mG2K8g2YXZhiDYutmK2LEg2YXYpyDZhti22LrYtyDYudmE2Ykg2KjYudi2Llxu2YPZhCDYrdin2KzYqSDYrdmE2YjYqSDZhtmB2LPZiiDYo9i52YrYtNmH2Kcg2YjYp9mG2KrZiiDZhdi52KfZitinLiIsICLwn6WwINmK2Kcg2KjYt9iq2Yog8J+lsFxuXG7ZhNmIINin2YTYr9mG2YrYpyDYttin2YrZgtiq2YMg2YHZiiDZitmI2YXYjFxu2KfZgdiq2YPYsdmKINil2YYg2YHZitmHINmC2YTYqCDYqNmK2KrZhdmG2KfZhNmDINin2YTYrtmK2LEg2KjYrNiv2IxcbtmI2KjZitit2Kgg2YrYtNmI2YHZgyDZhdix2KrYp9it2Kkg2YjZhdi32YXZhtipLlxuXG7Zhdi0INmE2KfYstmFINiq2KjZgtmKINmC2YjZitipINi32YjZhCDYp9mE2YjZgtiq2Ixcbtiu2K/ZiiDYsdin2K3YqtmDINmI2KfYrdmD2YrZhNmK2IxcbtmI2KPZhtinINmH2LPZhdi52YMg2YjYo9it2KfZiNmEINij2YPZiNmGINis2YbYqNmDLiIsICLinKgg2YTYrdmG2YrZhiDZgtmE2KjZiiDinKhcblxu2KjZiNi52K/ZgyDYpdmG2Yog2YXZgtiv2LHYtCDYo9i22YXZhiDYpdmGINmD2YQg2YrZiNmFINmH2YrZg9mI2YYg2LPZh9mE2IxcbtmE2YPZhiDYo9mC2K/YsSDYo9mI2LnYr9mDINil2YbZiiDYo9it2KfZiNmE2IxcbtmI2KPZiNin2KzZhyDZhdi52KfZg9mKINio2K/ZhCDZhdinINij2LPZitio2YMg2KrZiNin2KzZh9mKINmE2YjYrdiv2YMuXG5cbtmG2K7YqtmE2YHYnyDZhtiq2YPZhNmFLlxu2YbYsti52YTYnyDZhtiq2LXYp9mE2K0uXG7Zhtiq2LnYqNifINmG2LHZititINio2LnYti5cbtin2YTZhdmH2YUg2YbZgdi22YQg2LXYp9iv2YLZitmGINmF2Lkg2KjYudi2IOKdpO+4jyIsICLwn5KYINmK2Kcg2K3ZhtmI2LTYqtmKINin2YTYrNmF2YrZhNipIPCfkphcblxu2KjYrdioINi32LHZitmC2KrZg9iMINmI2LbYrdmD2KrZg9iMXG7ZiNmD2YTYp9mF2YMg2KfZhNmE2Yog2LPYp9i52KfYqiDYqNmK2LrZitixINmF2YjYryDZitmI2YUg2YPYp9mF2YQuXG7ZiNio2K3YqCDYpdmGINmE2YrZg9mKINmF2YPYp9mG2Kkg2YXYrdiv2LQg2YrYp9iu2K/Zh9inLlxuXG7Yp9mG2KrZiiDZhdi0INmF2LfYp9mE2KjYqSDYqtmD2YjZhtmKINmF2KvYp9mE2YrYqdiMXG7ZiNmE2Kcg2KrYttit2YPZiiDZiNin2YbYqtmKINiy2LnZhNin2YbYqdiMXG7YrtmE2YrZg9mKINi52YTZiSDYt9io2YrYudiq2YPYjCDZiNij2YbYpyDZh9mB2LbZhCDYo9mC2K/ZkdixINiv2YcuIiwgIvCfjLgg2KPZhdmG2YrYqSDZhNmK2YbYpyDwn4y4XG5cbtmK2KfYsdioINij2LTZiNmB2YMg2YXYrdmC2YLYqSDZg9mEINin2YTZhNmKINio2KrYrdmE2YXZiiDYqNmK2YfYjFxu2YjYo9mD2YjZhiDYo9mI2YQg2YjYp9it2K8g2YrZgdix2K0g2KjZhtis2KfYrdmD2IxcbtmI2KPZgdi22YQg2KPYtNis2LnZgyDZgdmKINmD2YQg2K7Yt9mI2KkuXG5cbtmK2KfYsdioINij2YrYp9mF2YbYpyDYp9mE2KzYp9mK2Kkg2KrZg9mI2YYg2KPYrdmG2IxcbtmI2YLZhNmI2KjZhtinINiq2YPZiNmGINij2YfYr9mJ2IxcbtmI2YbYudix2YEg2YbYudiv2Yog2KPZiiDYrtmE2KfZgSDYqNin2YTZhdit2KjYqSDZiNin2YTYqtmB2KfZh9mFLiIsICLwn5KTINix2LPYp9mE2Kkg2YXZhiDZgtmE2KjZiiDwn5KTXG5cbtmE2Ygg2YLYtdix2Kog2YHZiiDZitmI2YXYjCDZgdmD2ZHYsdmK2YbZiiDYqNin2YTZg9mE2KfZhSDYr9mHOlxu2KXZhtmDINi62KfZhNmK2KnYjCDZiNil2YYg2YXYtNin2LnYsdmDINmF2YfZhdip2IxcbtmI2KXZhiDZiNis2YjYr9mDINmB2Yog2K3Zitin2KrZiiDZhdi0INmF2LbZhdmI2YYg2YjZhNinINi52KfYr9mK2IxcbtmI2K/ZhyDYtNmK2KEg2KPZhtinINmF2YLYr9mR2LHZhy5cblxu2YfZgdi22YQg2KPYqti52YTZhSDYpdiy2KfZiiDYo9it2KjZgyDYqNin2YTYt9ix2YrZgtipXG7Yp9mE2YTZiiDYqtix2YrYrSDZgtmE2KjZgyDZiNiq2K3Yp9mB2Lgg2LnZhNmJINmD2LHYp9mF2KrZgy4iLCAi8J+SlSDZitinINit2YbZitmGINmI2YrYpyDYqNi32KrZiiDwn5KVXG5cbtmG2YHYs9mKINij2YHYttmEINij2YLZiNmE2YMg2LXYqNin2K0g2KfZhNiu2YrYsdiMXG7ZiNij2LfZhdmGINi52YTZitmD2Yog2YHZiiDZhti1INin2YTZitmI2YXYjFxu2YjYo9iz2YXYuSDZhdmG2YMg2YLYqNmEINmF2Kcg2KfZhNmK2YjZhSDZitiu2YTYtS5cblxu2YXYtCDYudi02KfZhiDZiNin2KzYqNiMXG7ZhNmD2YYg2LnYtNin2YYg2KfZhtiq2Yog2LnZhNmJINio2KfZhNmK2IxcbtmI2YTYo9mGINiq2YHYp9i12YrZhCDZitmI2YXZgyDYqNiq2YfZhdmG2YouIiwgIuKdpO+4jyDZiNij2K7Zitix2YvYpyDZitinINit2YbZiNi02KrZiiDinaTvuI9cblxu2YTZiCDZiNi12YTYqtmKINmE2KLYrtixINix2LPYp9mE2KnYjFxu2YHYp9i52LHZgdmKINil2YYg2YPZhCDZg9mE2YXYqSDZh9mG2Kcg2LfYp9mE2LnYqSDZhdmGINmC2YTYqNmKLlxuXG7YqNmI2LnYr9mDINio2KfZhNmF2K3Yp9mI2YTYqSDZiNin2YTYtdiv2YIg2YjYp9mE2KfYrdiq2YjYp9ih2IxcbtmI2KjYpdmG2YbYpyDZhNmF2Kcg2YbYrtiq2YTZgSDZhtmB2KrZg9ixINil2YbZhtinINmB2Yog2YbZgdizINin2YTZgdix2YrZgtiMXG7ZiNil2YYg2KfZhNit2Kgg2YXYtCDZg9mE2KfZhSDZiNio2LPYjCDYp9mE2K3YqCDYo9mB2LnYp9mEINmI2YXZiNin2YLZgS5cblxu2KjYrdio2YMg2YrYpyDYrdmG2YjYtNiq2YrYjCDZitinINit2YbZitmG2Iwg2YrYpyDYqNi32KrZitiMXG7ZiNix2KjZhtinINmK2K/ZitmFINi22K3Zg9iq2YMg2YHZiiDYrdmK2KfYqtmKIOKdpO+4jyJd"),c=>c.charCodeAt(0))));
+const $=id=>document.getElementById(id);
+let i=0;
+function draw(){$("text").textContent=pages[i];$("num").textContent="♥ "+(i+1)+" من "+pages.length+" ♥"}
+function move(d){i=(i+d+pages.length)%pages.length;draw()}
+$("login").onsubmit=e=>{e.preventDefault();
+ if($("pass").value.trim().toLowerCase()===atob("YXJlIHlvdSBjcmF6eT8=")){$("login").hidden=true;$("letter").hidden=false;draw()}
+ else{$("error").textContent="الباسورد غلط يا بطتي 😂❤️";$("pass").value=""}};
+$("next").onclick=()=>move(1);
+$("prev").onclick=()=>move(-1);
+for(let n=0;n<30;n++){const h=document.createElement("span");h.className="heart";h.setAttribute("aria-hidden","true");
+ h.textContent=["💖","💕","💗","💓"][n%4];
+ h.style.cssText=`left:${Math.random()*95}%;font-size:${15+Math.random()*15}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
+ document.body.prepend(h)}
+</script>
+</body>
+</html>
